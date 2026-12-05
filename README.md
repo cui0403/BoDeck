@@ -42,7 +42,7 @@
 ## 构建
 
 ```powershell
-git clone https://github.com/<your-name>/BoDeck.git
+git clone https://github.com/cui0403/BoDeck.git
 cd BoDeck
 
 # 编译
@@ -87,8 +87,8 @@ BoDeck/
 Free code signing provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org).
 
-- Committers and reviewers: [@your-github-name](https://github.com/your-github-name)
-- Approvers: [@your-github-name](https://github.com/your-github-name)
+- Committers and reviewers: [@cui0403](https://github.com/cui0403)
+- Approvers: [@cui0403](https://github.com/cui0403)
 
 ## 已知限制
 

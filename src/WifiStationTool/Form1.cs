@@ -1374,6 +1374,29 @@ public partial class Form1 : Form
             return;
         }
 
+        // 应用配置会修改系统网络设置，执行前必须让用户明确确认（合规与防误操作）
+        var confirm = new StringBuilder();
+        confirm.AppendLine("将执行以下更改：");
+        confirm.AppendLine($"· 连接到 WiFi：{(string.IsNullOrWhiteSpace(cfg.Ssid) ? "（未填写，跳过）" : cfg.Ssid)}");
+        if (string.IsNullOrWhiteSpace(cfg.IpAddress))
+        {
+            confirm.AppendLine("· 将网卡 IP 改为：自动获取（DHCP）");
+        }
+        else
+        {
+            confirm.AppendLine($"· 将网卡 IP 改为：{cfg.IpAddress} / {cfg.SubnetMask}");
+        }
+
+        confirm.AppendLine();
+        confirm.Append("是否继续？");
+
+        if (MessageBox.Show(confirm.ToString(), "确认应用配置",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+        {
+            lblStatus.Text = "已取消应用配置";
+            return;
+        }
+
         lblStatus.Text = "正在应用配置...";
 
         // 不用 Enabled=false：WinForms 会用系统固定深灰绘制禁用文字，深色主题下看不清。

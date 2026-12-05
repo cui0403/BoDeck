@@ -1,0 +1,30 @@
+# 构建产物
+bin/
+obj/
+.vs/
+*.user
+*.csproj.user
+*.suo
+
+# 运行时数据（含 WiFi 密码，绝不能提交）
+config.json
+logs/
+dshqqbot/
+.qqbot/
+
+# 发布物
+*.exe
+*.pdb
+*.zip
+*.bundle
+*.7z
+
+# 本地备份与快照
+快照/
+备份-*/
+BoDeck*/
+BoDeck1.*/
+
+# 系统文件
+Thumbs.db
+desktop.ini

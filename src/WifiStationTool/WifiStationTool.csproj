@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- ===== 程序集（开发者）信息 ===== -->
+    <AssemblyTitle>崔渤的妙妙工具 - 工控现场工具集</AssemblyTitle>
+    <Description>工控现场的网络配置、排查与文档提取工具。</Description>
+    <Company>崔渤</Company>
+    <Authors>崔渤</Authors>
+    <Product>崔渤的妙妙工具</Product>
+    <!-- 生成的可执行文件名：BoDeck.exe -->
+    <AssemblyName>BoDeck</AssemblyName>
+    <Copyright>Copyright © 2026 崔渤. All Rights Reserved.</Copyright>
+    <Version>1.6.16</Version>
+    <FileVersion>1.6.16</FileVersion>
+
+    <!-- 不要把 Git 提交哈希追加到 InformationalVersion（否则关于窗口会显示成 1.3.0+83d0d14a...） -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RepositoryUrl></RepositoryUrl>
+    <ApplicationIcon>favicon1.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- 高 DPI：PerMonitorV2 —— 程序按每台显示器各自的缩放比例排版。
+         100/125/150/175/200% 以及多屏混合 DPI 下均可正确缩放，跨屏拖动时自动重排。 -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="favicon1.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IEEE 官方 OUI 数据（MA-L/MA-M/MA-S），压缩后约 0.5 MB，供 OuiVendorLookup 懒加载 -->
+    <EmbeddedResource Include="Resources\oui.dat" LogicalName="WifiStationTool.Resources.oui.dat" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,58 @@
+# SignPath 代码签名工作流（模板，未启用）
+#
+# 使用方法（审核通过后）：
+# 1. 在 SignPath 后台创建 Project / Signing Policy / Artifact Configuration
+# 2. 记录 4 个值：organization-id、project-slug、signing-policy-slug、artifact-configuration-slug
+# 3. 在 GitHub 仓库 Secrets 添加 SIGNPATH_API_TOKEN
+# 4. 把本文件重命名为 signpath.yml，并替换下面 4 个占位符
+# 5. 打 tag 发布时，Actions 会构建 → 请求签名 → 等待人工 Approve → 产出签名 exe
+
+name: signpath-sign
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ 'v*' ]
+
+jobs:
+  sign:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish (unsigned)
+        run: >
+          dotnet publish src/WifiStationTool/WifiStationTool.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:EnableCompressionInSingleFile=true
+          -o publish
+
+      - name: Upload unsigned artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoDeck-unsigned
+          path: publish/BoDeck.exe
+
+      - name: Sign with SignPath
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: '<ORG_ID>'
+          project-slug: '<PROJECT_SLUG>'
+          signing-policy-slug: '<SIGNING_POLICY_SLUG>'
+          artifact-configuration-slug: '<ARTIFACT_CONFIG_SLUG>'
+          github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: 'signed'
+
+      - name: Upload signed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoDeck-signed
+          path: signed/BoDeck.exe

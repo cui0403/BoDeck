@@ -1659,7 +1659,7 @@ public partial class Form1 : Form
             finally
             {
                 // mstsc 启动后会读取 .rdp 文件内容，稍作延迟后删除临时文件
-                Task.Delay(3000).ContinueWith(_ =>
+                _ = Task.Delay(3000).ContinueWith(_ =>
                 {
                     try { if (File.Exists(rdpFile)) File.Delete(rdpFile); } catch { }
                 });

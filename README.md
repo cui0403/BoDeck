@@ -5,6 +5,18 @@
 - 单文件绿色版，无需安装 .NET
 - 需要管理员权限（连接 WiFi、修改 IP）
 
+![主界面](docs/images/01-main.png)
+
+![环境自检](docs/images/02-env-check.png)
+
+![深色主题](docs/images/03-dark.png)
+
+## 文档
+
+- [快速上手](docs/QUICKSTART.md)
+- [常见问题](docs/FAQ.md)
+- [更新日志](CHANGELOG.md)
+
 ## 功能
 
 ### 工位配置
@@ -62,7 +74,7 @@ dotnet publish src\WifiStationTool\WifiStationTool.csproj `
 BoDeck/
 ├─ src/WifiStationTool/     主程序（WinForms）
 ├─ tools/诊断/              WiFi 诊断脚本
-├─ docs/                    文档（SOP、截图）
+├─ docs/                    文档与截图（QUICKSTART / FAQ / images）
 ├─ .github/workflows/       CI 构建
 ├─ LICENSE                  MIT
 ├─ CHANGELOG.md             更新日志
